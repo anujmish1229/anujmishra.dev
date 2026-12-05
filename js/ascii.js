@@ -101,7 +101,10 @@
       L[i] = (0.2126 * R[i] + 0.7152 * G[i] + 0.0722 * B[i]) / 255;
     }
 
-    var p = preset === 'auto' ? (window.asciiAuto ? window.asciiAuto(R, G, B, L, S) : {}) : preset;
+    // A preset can be a full description, or "auto" plus a correction
+    // (flip: wheels turn the other way, for a vehicle facing left).
+    var p = preset === 'auto' || preset.auto ? (window.asciiAuto ? window.asciiAuto(R, G, B, L, S) : {}) : preset;
+    if (preset.flip && p.spin) p.spin.forEach(function (s) { s.speed = -s.speed; });
     var flow = p.flow && p.flow.amp > 0 ? p.flow : null;
     var still = p.still || [], spin = p.spin || [], sway = p.sway || [];
     var pulses = (p.pulse || []).map(measurePath);
@@ -127,7 +130,9 @@
         // Inside something that spins: remember where, in its own units.
         spin.forEach(function (s) {
           var lx = (u - s.x) / s.rx, ly = (v - s.y) / s.ry;
-          if (lx * lx + ly * ly <= 1) { c.spin = s; c.lx = lx; c.ly = ly; c.hold = 0; }
+          if (lx * lx + ly * ly > 1) return;
+          c.hold = 0;
+          if (!hiddenPart(s, lx, ly)) { c.spin = s; c.lx = lx; c.ly = ly; }
         });
 
         sway.forEach(function (s) {
@@ -146,6 +151,12 @@
       }
     }
     return { R: R, G: G, B: B, cells: cells, flow: flow };
+  }
+
+  // Is this point (in the wheel's own units) in the part cut off by the
+  // frame or hidden behind something?
+  function hiddenPart(s, lx, ly) {
+    return !!s.cut && lx * s.cut.dx + ly * s.cut.dy > s.cut.d;
   }
 
   // Which way the lines run around a cell (structure tensor of the
@@ -234,9 +245,18 @@
       var sx = c.u, sy = c.v;
       if (c.spin) {
         // Turn the contents of the wheel (or record, or sun) about its centre.
-        var ang = sec * c.spin.speed * TAU, co = Math.cos(ang), si = Math.sin(ang);
-        sx = c.spin.x + (c.lx * co - c.ly * si) * c.spin.rx;
-        sy = c.spin.y + (c.lx * si + c.ly * co) * c.spin.ry;
+        // Reading from the point turned back by the angle shows the picture
+        // turned forward by it, so the sign is flipped here: a positive
+        // speed turns the picture clockwise on screen.
+        var ang = -sec * c.spin.speed * TAU, co = Math.cos(ang), si = Math.sin(ang);
+        var rx = c.lx * co - c.ly * si, ry = c.lx * si + c.ly * co;
+        // Turning would bring in the hidden part: take the opposite side,
+        // which is on show, so the frame never rotates into the wheel.
+        if (hiddenPart(c.spin, rx, ry)) { rx = -rx; ry = -ry; }
+        if (!hiddenPart(c.spin, rx, ry)) {
+          sx = c.spin.x + rx * c.spin.rx;
+          sy = c.spin.y + ry * c.spin.ry;
+        }
       } else if (!c.pulse) {
         // Sway across the lines with a wave that travels along them (or
         // along the preset's current), so the lines look like they flow.

@@ -50,10 +50,15 @@
     var circles = findCircles(gx, gy, mag, S);
     var still = [], spin = [];
     circles.forEach(function (c) {
-      var detail = innerDetail(L, S, c);
       var o = { x: c.x / S, y: c.y / S, r: c.r / S };
-      if (detail > 0.1) {
-        spin.push({ x: o.x, y: o.y, rx: o.r, ry: o.r, speed: o.r > 0.25 ? 0.4 : 0.8, _r: c.r });
+      // Spins only if it is built like a wheel or a record (a second ring
+      // inside, on the same centre) and has pattern that would show it
+      // turning. A head, a ball or a round window holds still instead.
+      if (innerRing(gx, gy, mag, S, c, c.thr) && innerDetail(L, S, c) > 0.1) {
+        var sp = { x: o.x, y: o.y, rx: o.r, ry: o.r, speed: o.r > 0.25 ? 0.025 : 0.05, _r: c.r };
+        var cut = hidden(gx, gy, mag, S, c, c.thr);
+        if (cut) sp.cut = cut;
+        spin.push(sp);
       } else {
         still.push({ x: o.x, y: o.y, r: o.r, wake: flow ? 1.5 : 0 });
       }
@@ -108,9 +113,11 @@
   /* ---------- circles ---------- */
 
   function findCircles(gx, gy, mag, S) {
-    // Edge pixels: the strongest 8% of gradients.
+    // Edge pixels: the strongest 15% of gradients. Fewer, and on shiny
+    // covers (chrome, glare) the highlights take every place and the
+    // outlines that matter fall below the line.
     var sorted = Array.prototype.slice.call(mag).sort(function (a, b) { return b - a; });
-    var thr = Math.max(0.15, sorted[Math.floor(sorted.length * 0.08)]);
+    var thr = Math.max(0.15, sorted[Math.floor(sorted.length * 0.15)]);
     var edges = [];
     for (var i = 0; i < mag.length; i++) if (mag[i] > thr) edges.push(i);
 
@@ -134,7 +141,7 @@
     // Then the peaks, each checked against the edges actually on its rim.
     var found = [];
     for (var q = 0; q < radii.length; q++) {
-      var A = box5(acc[q], S), rr = radii[q], need = Math.PI * 2 * rr * 0.6;
+      var A = box5(acc[q], S), rr = radii[q], need = Math.PI * 2 * rr * 0.45;
       for (var y = 2; y < S - 2; y++) {
         for (var x = 2; x < S - 2; x++) {
           var v = A[y * S + x];
@@ -148,9 +155,9 @@
     // a gap between spokes) is part of it.
     found.sort(function (a, b) { return b.votes / b.r - a.votes / a.r; });
     var checked = [];
-    for (var k = 0; k < found.length && k < 3000; k++) {
-      var c = found[k];
-      c.rim = rimSupport(gx, gy, mag, S, c, thr);
+    for (var k = 0; k < found.length && k < 400; k++) {
+      var c = refine(gx, gy, mag, S, found[k], thr);
+      c.thr = thr;
       if (c.rim >= 0.65) checked.push(c);
     }
     checked.sort(function (a, b) { return b.rim * b.r - a.rim * a.r; });
@@ -162,6 +169,65 @@
       out.push(c);
     });
     return out;
+  }
+
+  // Votes only get close; try the centre and radius a pixel or two
+  // either way and keep whichever fits the rim best.
+  function refine(gx, gy, mag, S, c, thr) {
+    var best = { x: c.x, y: c.y, r: c.r, votes: c.votes, rim: -1 };
+    for (var dy = -2; dy <= 2; dy++) {
+      for (var dx = -2; dx <= 2; dx++) {
+        for (var dr = -1; dr <= 1; dr++) {
+          var t = { x: c.x + dx, y: c.y + dy, r: c.r + dr };
+          var rim = rimSupport(gx, gy, mag, S, t, thr);
+          if (rim > best.rim) best = { x: t.x, y: t.y, r: t.r, votes: c.votes, rim: rim };
+        }
+      }
+    }
+    return best;
+  }
+
+  // Which side of a circle is out of sight (cropped by the frame, or
+  // behind something): the longest stretch of rim with no edge. Returned
+  // as a direction from the centre and how far along it the hidden part
+  // starts, so ascii.js keeps that part still instead of turning the
+  // frame or a logo into the wheel.
+  function hidden(gx, gy, mag, S, c, thr) {
+    var N = 48, on = [];
+    for (var t = 0; t < N; t++) {
+      var ang = (t / N) * Math.PI * 2, cs = Math.cos(ang), sn = Math.sin(ang), ok = false;
+      for (var dr = -1; dr <= 1 && !ok; dr++) {
+        var px = Math.round(c.x + cs * (c.r + dr)), py = Math.round(c.y + sn * (c.r + dr));
+        if (px < 1 || py < 1 || px >= S - 1 || py >= S - 1) continue;
+        var i = py * S + px;
+        if (mag[i] > thr * 0.6 && Math.abs((gx[i] * cs + gy[i] * sn) / mag[i]) > 0.95) ok = true;
+      }
+      on.push(ok);
+    }
+    var run = 0, best = 0, end = 0;
+    for (var k = 0; k < N * 2; k++) {
+      run = on[k % N] ? 0 : run + 1;
+      if (run > best && run <= N) { best = run; end = k; }
+    }
+    if (best < N * 0.15) return null;   // just a few missing edges, not a cut
+    var mid = ((end - (best - 1) / 2) / N) * Math.PI * 2, span = (best / N) * Math.PI * 2;
+    // The rim fades out before the real cut-off line, so hide a margin more.
+    return { dx: +Math.cos(mid).toFixed(3), dy: +Math.sin(mid).toFixed(3), d: +(Math.cos(span / 2) - 0.3).toFixed(3) };
+  }
+
+  // A rim, hub, label or tyre wall inside the circle, sharing its centre.
+  // It has to sit clearly inside (the outline's own thickness doesn't
+  // count) and be a cleaner circle than the bar for finding one.
+  function innerRing(gx, gy, mag, S, c, thr) {
+    if (c.r < S * 0.07) return false;   // too small to see turning anyway
+    for (var r = 4; r <= c.r - 3; r++) {
+      for (var dy = -1; dy <= 1; dy++) {
+        for (var dx = -1; dx <= 1; dx++) {
+          if (rimSupport(gx, gy, mag, S, { x: c.x + dx, y: c.y + dy, r: r }, thr) >= 0.75) return true;
+        }
+      }
+    }
+    return false;
   }
 
   function box5(A, S) {
@@ -185,11 +251,13 @@
     return true;
   }
 
-  // Share of the rim where there's a real edge pointing straight out
-  // from the centre (or straight in). Strict, so stripes and the
-  // corners of windows don't pass as circles.
+  // How much of the rim has a real edge pointing straight out from the
+  // centre (or straight in). Strict, so stripes and the corners of
+  // windows don't pass as circles. A wheel cropped by the frame or
+  // hidden behind something is one long arc with a single gap, so that
+  // passes too; a window's edges come in four short pieces and doesn't.
   function rimSupport(gx, gy, mag, S, c, thr) {
-    var hit = 0, N = 48;
+    var hit = 0, N = 48, on = [];
     for (var t = 0; t < N; t++) {
       var ang = (t / N) * Math.PI * 2, cs = Math.cos(ang), sn = Math.sin(ang);
       var ok = false;
@@ -200,8 +268,15 @@
         if (mag[i] > thr * 0.6 && Math.abs((gx[i] * cs + gy[i] * sn) / mag[i]) > 0.95) ok = true;
       }
       if (ok) hit++;
+      on.push(ok);
     }
-    return hit / N;
+    var run = 0, best = 0;
+    for (var k = 0; k < N * 2; k++) {
+      run = on[k % N] ? run + 1 : 0;
+      best = Math.max(best, Math.min(run, N));
+    }
+    var total = hit / N, arc = best / N;
+    return total >= 0.65 || (arc >= 0.55 && total >= 0.55) ? Math.max(total, 0.65) : total;
   }
 
   // How much pattern repeats as you go round inside the circle, on the
@@ -241,7 +316,7 @@
         var p = spin[a], q = spin[b];
         var ratio = Math.max(p._r, q._r) / Math.min(p._r, q._r);
         if (ratio < 1.35 && Math.abs(p.y - q.y) < Math.max(p.rx, q.rx)) {
-          p.speed = q.speed = 1;
+          p.speed = q.speed = 0.06;
         }
       }
     }

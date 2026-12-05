@@ -2,10 +2,64 @@
   "9e1cfc756886ac782e363d79": {
     "album": "Currents, Tame Impala",
     "subject": "Chrome ball on purple streamlines, a red line running into it and an orange tail out the bottom",
-    "flow": { "dir": [0.86, 0.5], "amp": 2.2 },
-    "still": [{ "x": 0.527, "y": 0.487, "r": 0.115, "wake": 1.8 }],
+    "flow": {
+      "dir": [
+        0.86,
+        0.5
+      ],
+      "amp": 2.2
+    },
+    "still": [
+      {
+        "x": 0.527,
+        "y": 0.487,
+        "r": 0.115,
+        "wake": 1.8
+      }
+    ],
     "spin": [],
     "sway": [],
-    "pulse": [{ "points": [[0, 0], [0.41, 0.5], [0.55, 0.6], [0.67, 0.7], [0.72, 0.8], [0.74, 0.9], [0.75, 1]], "width": 0.02, "period": 2.4 }]
+    "pulse": [
+      {
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            0.41,
+            0.5
+          ],
+          [
+            0.55,
+            0.6
+          ],
+          [
+            0.67,
+            0.7
+          ],
+          [
+            0.72,
+            0.8
+          ],
+          [
+            0.74,
+            0.9
+          ],
+          [
+            0.75,
+            1
+          ]
+        ],
+        "width": 0.02,
+        "period": 2.4
+      }
+    ]
+  },
+  "867fbde5755d14967df3e7d5": {
+    "album": "FWU, Don Toliver",
+    "subject": "Car facing left, so the detected wheel turns anticlockwise",
+    "auto": true,
+    "flip": true
   }
 }
