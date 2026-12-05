@@ -39,6 +39,13 @@
     return a;
   }
 
+  // Lets js/ascii.js draw the cover as ASCII when the song is hovered.
+  function ascii(node, t) {
+    if (!t.image) return;
+    node.setAttribute('data-ascii', t.image);
+    node.setAttribute('data-ascii-title', t.name + (t.artists && t.artists.length ? ' by ' + t.artists.join(', ') : ''));
+  }
+
   function show(sel) {
     var n = document.querySelector(sel);
     if (n) n.hidden = false;
@@ -52,6 +59,7 @@
     var badge = link(t.url, 'badge');
     if (t.image) badge.appendChild(art(t.image, 16));
     badge.appendChild(document.createTextNode(t.name));
+    ascii(badge, t);
     line.appendChild(badge);
     if (t.artists && t.artists.length) line.appendChild(document.createTextNode(' by ' + t.artists.join(', ')));
     if (d.status === 'playing') {
@@ -70,6 +78,7 @@
     if (!repeat || !d.onRepeat || !d.onRepeat.length) return;
     d.onRepeat.forEach(function (t) {
       var li = el('li');
+      ascii(li, t);
       if (t.image) li.appendChild(art(t.image, 36));
       var text = el('span');
       var name = link(t.url, 't-name');
