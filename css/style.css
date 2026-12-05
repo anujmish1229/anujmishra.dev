@@ -504,7 +504,7 @@ a.badge:hover { transform: translateY(-1px); }
     left: 0; top: 0;
     border-radius: 8px;
     overflow: hidden;
-    width: 284px;
+    width: 356px;
     background: #0d1117;
     box-shadow: 0 0 0 1px var(--line), 0 16px 40px -12px rgba(0, 0, 0, .4);
     pointer-events: none;
