@@ -11,7 +11,7 @@ My personal site. I'm Anuj Mishra, a Math + Business student at the University o
 | Page | What it shows |
 |---|---|
 | **Home** (`index.html`) | What I'm doing now, projects, past roles, community work and awards, plus what I'm listening to on Spotify |
-| **Personal** (`personal.html`) | A 2022 to 2031 timeline, the languages I speak, my top tracks this month, and what I use |
+| **Personal** (`personal/`) | A 2022 to 2031 timeline, the languages I speak, my top tracks this month, and what I use |
 | **Writing** (`writing/`) | Essays, with an RSS feed |
 | **404** (`404.html`) | A panda that couldn't find the page |
 
@@ -38,7 +38,7 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no npm dependencies
 
 ```
 index.html                      Home page
-personal.html                   Timeline, languages, music, what I use
+personal/index.html             Timeline, languages, music, what I use
 writing/
   index.html                    List of posts
   <post>.html                   One file per post
