@@ -1,6 +1,6 @@
 # anujmishra.dev
 
-My personal site. I'm Anuj Mishra, a Math + Business student at the University of Waterloo and Wilfrid Laurier University.
+My personal site. I'm Anuj Mishra, a Math/CS + Business student at the University of Waterloo and Wilfrid Laurier University.
 
 **Live:** [anujmishra.dev](https://anujmishra.dev)
 
