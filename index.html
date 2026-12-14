@@ -2,55 +2,122 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Anuj Mishra</title>
-    <meta name="description" content="Anuj Mishra studies Math/CS + Business at Waterloo and Laurier.">
-    <link rel="icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/style.css">
+    <meta name="description" content="Anuj Mishra studies Math/CS + Business at Waterloo and Laurier. Full-stack web, machine learning, and robotics projects, experience, and contact.">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://anujmishra.dev/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="anujmishra.dev">
+    <meta property="og:url" content="https://anujmishra.dev/">
+    <meta property="og:title" content="Anuj Mishra">
+    <meta property="og:description" content="Full-stack web, machine learning, and robotics projects, experience, and contact.">
+    <meta property="og:image" content="https://anujmishra.dev/images/og.png?v=3">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Anuj Mishra, Math/CS + Business at University of Waterloo and Wilfrid Laurier, with 米行远 drawn in dots.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Anuj Mishra">
+    <meta name="twitter:description" content="Full-stack web, machine learning, and robotics projects, experience, and contact.">
+    <meta name="twitter:image" content="https://anujmishra.dev/images/og.png?v=3">
+    <meta name="twitter:image:alt" content="Anuj Mishra, Math/CS + Business at University of Waterloo and Wilfrid Laurier, with 米行远 drawn in dots.">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" href="images/panda.png" type="image/png">
+    <link rel="apple-touch-icon" href="images/panda.png">
+    <link rel="preload" href="fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css?v=31">
+    <script>
+    (function () {
+        try {
+            var t = localStorage.getItem('theme');
+            if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+    })();
+    </script>
 </head>
 <body>
-    <h1>Anuj Mishra</h1>
-    <p>Math/CS + Business at <a href="https://uwaterloo.ca/math/">University of Waterloo</a> and <a href="https://www.wlu.ca/academics/faculties/lazaridis-school-of-business-and-economics/index.html">Wilfrid Laurier</a></p>
+    <main class="page" id="top">
 
-    <nav>
-        <a href="/personal/">personal</a>
-        <a href="/writing/">writing</a>
-        <a href="mailto:a85mishr@uwaterloo.ca">email</a>
-        <a href="https://github.com/anujmish1229">github</a>
-        <a href="https://www.linkedin.com/in/anujmish/">linkedin</a>
-        <a href="/resume.pdf">resume</a>
-    </nav>
+        <header class="head">
+            <div class="head__top">
+                <h1>Anuj Mishra</h1>
+                <nav class="nav" aria-label="Pages">
+                    <a href="./" aria-current="page">home</a>
+                    <a href="personal/">personal</a>
+                    <a href="writing/">writing</a>
+                </nav>
+            </div>
+            <p>Math/CS + Business at <a class="badge" style="--tint:#ecac39" href="https://uwaterloo.ca/math/" target="_blank" rel="noopener" title="Faculty of Mathematics, University of Waterloo"><img src="images/badges/uwaterloo.png" alt="" width="16" height="16">University of Waterloo</a> and <a class="badge badge--laurier" style="--tint:#330072" href="https://www.wlu.ca/academics/faculties/lazaridis-school-of-business-and-economics/index.html" target="_blank" rel="noopener" title="Lazaridis School of Business and Economics, Wilfrid Laurier University"><img src="images/badges/laurier.png" alt="" width="16" height="16">Wilfrid Laurier</a></p>
+            <nav class="links" aria-label="Contact">
+                <a class="links__email" href="mailto:a85mishr@uwaterloo.ca">a85mishr@uwaterloo.ca</a>
+                <a href="https://github.com/anujmish1229" target="_blank" rel="noopener">github</a>
+                <a href="https://www.linkedin.com/in/anujmish/" target="_blank" rel="noopener">linkedin</a>
+                <a href="resume.pdf" target="_blank" rel="noopener">resume</a>
+            </nav>
+        </header>
 
-    <h2>Currently</h2>
-    <ul>
-        <li>Building an AI/ML product as its ML engineer, since Nov 2026</li>
-        <li>Looking for <a href="mailto:a85mishr@uwaterloo.ca?subject=S27%20internship">S27 internships</a> (May to August 2027)</li>
-    </ul>
+        <section aria-labelledby="h-now">
+            <h2 id="h-now">Currently</h2>
+            <ul>
+                <li>Building an AI/ML product as its ML engineer, since Nov 2026</li>
+                <li>Looking for <a class="hl" href="mailto:a85mishr@uwaterloo.ca?subject=S27%20internship">S27 internships</a> (May to August 2027)</li>
+                <li data-spotify hidden></li>
+            </ul>
+        </section>
 
-    <h2>What I've built</h2>
-    <ul>
-        <li><a href="https://town-lens.vercel.app">Town Lens</a> turns NASA–ISRO radar into plain-Spanish wetland updates for a protected refuge in Costa Rica. 1st in the UN SDG track at K-Dub Hacks 2026</li>
-        <li><a href="https://nasa-spaceapps-2026.vercel.app">SAR-Pulse</a> maps surface-water change from NASA–ISRO radar. 1st at a local NASA Space Apps event and a global nominee</li>
-        <li><a href="https://github.com/anujmish1229/build">Poltar</a> scans a room with LiDAR and furnishes it in AR, an iOS app built in a day at UofTHacks Hack-or-Treat</li>
-        <li><a href="https://www.spaceappschallenge.org/2025/find-a-team/outspace2/?tab=project">Deep Orbit AI</a> finds exoplanets in NASA data with 99.7% accuracy</li>
-        <li>Co-founded <a href="https://github.com/anujmish1229/myhighschool.club">myHighSchool.club</a>, club websites for 10+ Ontario high schools</li>
-        <li>Lead programmer for <a href="https://github.com/anujmish1229/vex-v5-eugene-2025-26">VEX robotics</a>, our robot won the Skills Ontario Durham Regional</li>
-    </ul>
+        <section aria-labelledby="h-built">
+            <h2 id="h-built">What I've built</h2>
+            <ul>
+                <li><a class="badge" style="--tint:#1e5b45" href="https://town-lens.vercel.app" target="_blank" rel="noopener" data-peek="images/peek/townlens.jpg"><img src="images/badges/townlens.svg" alt="" width="16" height="16">Town Lens</a> turns NASA–ISRO radar into plain-Spanish wetland updates for a protected refuge in Costa Rica. 1st in the UN SDG track at K-Dub Hacks 2026</li>
+                <li><a class="badge" style="--tint:#0b3d91" href="https://nasa-spaceapps-2026.vercel.app" target="_blank" rel="noopener" data-peek="images/peek/sar-pulse.jpg"><img src="images/badges/nasa.png" alt="" width="16" height="16">SAR-Pulse</a> maps surface-water change from NASA–ISRO radar. 1st at a local NASA Space Apps event and a global nominee</li>
+                <li><a class="badge" style="--tint:#f59e0b" href="https://github.com/anujmish1229/build" target="_blank" rel="noopener"><img src="images/badges/poltar.png" alt="" width="16" height="16">Poltar</a> scans a room with LiDAR and furnishes it in AR, an iOS app built in a day at UofTHacks Hack-or-Treat</li>
+                <li><a class="badge" style="--tint:#0b3d91" href="https://www.spaceappschallenge.org/2025/find-a-team/outspace2/?tab=project" target="_blank" rel="noopener"><img src="images/badges/nasa.png" alt="" width="16" height="16">Deep Orbit AI</a> finds exoplanets in NASA data with 99.7% accuracy</li>
+                <li>Co-founded <a class="badge" style="--tint:#46b5f4" href="https://github.com/anujmish1229/myhighschool.club" target="_blank" rel="noopener" data-peek="images/peek/myhighschool.jpg"><img src="images/badges/myhighschool.png" alt="" width="16" height="16">myHighSchool.club</a>, club websites for 10+ Ontario high schools</li>
+                <li>Lead programmer for <a class="badge" style="--tint:#e5322d" href="https://github.com/anujmish1229/vex-v5-eugene-2025-26" target="_blank" rel="noopener"><img src="images/badges/vex.png" alt="" width="16" height="16">VEX robotics</a>, our robot won the Skills Ontario Durham Regional</li>
+            </ul>
+            <div class="stack" title="Languages across my public repos">
+                <div class="stack__bar" aria-hidden="true"><span style="--c:#3178c6;width:43.2%"></span><span style="--c:#f05138;width:35.1%"></span><span style="--c:#3572a5;width:15.9%"></span><span style="--c:#663399;width:2.8%"></span><span style="--c:#8c959f;width:2.9%"></span></div>
+                <ul class="stack__legend" aria-label="Languages across my public repos"><li><span class="lang" style="--c:#3178c6">TypeScript</span> <span class="pct">43.2%</span></li><li><span class="lang" style="--c:#f05138">Swift</span> <span class="pct">35.1%</span></li><li><span class="lang" style="--c:#3572a5">Python</span> <span class="pct">15.9%</span></li><li><span class="lang" style="--c:#663399">CSS</span> <span class="pct">2.8%</span></li><li><span class="lang" style="--c:#8c959f">Other</span> <span class="pct">2.9%</span></li></ul>
+            </div>
+        </section>
 
-    <h2>Volunteering</h2>
-    <ul>
-        <li>Founded the <a href="https://hccd.ca">Hindu Community Centre of Durham</a>, recognized by Pickering and Ajax</li>
-        <li>On the board of <a href="https://seniorbuddiesdurham.ca">Senior Buddies</a>, connecting seniors and youth</li>
-        <li>Built and run the sites for both, plus <a href="https://elimubrightschools.org">Elimu Bright Schools</a>, <a href="https://oftac.netlify.app">OFTAC</a> and the <a href="https://diwalifestdurham.netlify.app">Durham Diwali Festival</a></li>
-    </ul>
+        <section aria-labelledby="h-volunteering">
+            <h2 id="h-volunteering">Volunteering</h2>
+            <ul>
+                <li>Founded the <a class="badge" style="--tint:#faac11" href="https://hccd.ca" target="_blank" rel="noopener" data-peek="images/peek/hccd.jpg?v=2"><img src="images/badges/hccd.png" alt="" width="16" height="16">Hindu Community Centre of Durham</a>, recognized by Pickering and Ajax</li>
+                <li>On the board of <a class="badge" style="--tint:#fcd757" href="https://seniorbuddiesdurham.ca" target="_blank" rel="noopener" data-peek="images/peek/seniorbuddies.jpg?v=2"><img src="images/badges/seniorbuddies.png" alt="" width="16" height="16">Senior Buddies</a>, connecting seniors and youth</li>
+                <li>Built and run the sites for both, plus <a class="badge" style="--tint:#d49412" href="https://elimubrightschools.org" target="_blank" rel="noopener" data-peek="images/peek/elimu.jpg?v=2"><img src="images/badges/elimu.png" alt="" width="16" height="16">Elimu Bright Schools</a>, <a class="badge" href="https://oftac.netlify.app" target="_blank" rel="noopener" data-peek="images/peek/oftac.jpg?v=2">OFTAC</a> and the <a class="badge" style="--tint:#bd63fb" href="https://diwalifestdurham.netlify.app" target="_blank" rel="noopener" data-peek="images/peek/diwali.jpg?v=2"><img src="images/badges/diwali.svg" alt="" width="16" height="16">Durham Diwali Festival</a></li>
+            </ul>
+        </section>
 
-    <h2>Previously</h2>
-    <ul>
-        <li>Taught robotics and coding at Zebra Robotics and IQ Brainers Academy</li>
-        <li>Bronze in web design at Skills Ontario and 1st at Skills Durham (2026)</li>
-        <li>1st at the Ontario Tech × Sun Life CTF (2025) and 3rd at NASA Space Apps (2024)</li>
-    </ul>
+        <section aria-labelledby="h-prev">
+            <h2 id="h-prev">Previously</h2>
+            <ul>
+                <li>Taught robotics and coding at <span class="badge" style="--tint:#38abdd"><img src="images/badges/zebra.png" alt="" width="16" height="16">Zebra Robotics</span> and <span class="badge">IQ Brainers Academy</span></li>
+                <li>Bronze in web design at Skills Ontario and 1st at Skills Durham (2026)</li>
+                <li>1st at the Ontario Tech × Sun Life CTF (2025) and 3rd at NASA Space Apps (2024)</li>
+            </ul>
+        </section>
 
-    <footer>Anuj Mishra, 2026. <a href="https://github.com/anujmish1229/anujmishra.dev">Source</a></footer>
+        <footer class="foot">
+            <span>Anuj Mishra, 2026</span>
+            <span class="foot__right">
+                <button type="button" class="theme" data-theme-toggle><span class="to-dark">dark mode</span><span class="to-light">light mode</span></button>
+                <a href="https://github.com/anujmish1229/anujmishra.dev" target="_blank" rel="noopener">source</a>
+                <a href="#top">back to top</a>
+            </span>
+        </footer>
+    </main>
+
+    <script src="js/theme.js?v=3"></script>
+    <script src="js/spotify.js?v=3"></script>
+    <script src="js/ascii-auto.js?v=5"></script>
+    <script src="js/ascii.js?v=7"></script>
+    <script src="js/peek.js?v=1"></script>
+    <script src="js/dots.js?v=9"></script>
 </body>
 </html>
