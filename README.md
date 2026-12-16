@@ -17,7 +17,7 @@ My personal site. I'm Anuj Mishra, a Math/CS + Business student at the Universit
 
 ## Features
 
-- **Interactive dot background.** A sparse grid of dots sits behind the page on wide screens. Text knocks clean boxes out of the dots, dots near the cursor light up and lean away, and small "travellers" wander across the grid. It draws a single still frame for `prefers-reduced-motion` and pauses when the tab is hidden.
+- **Interactive dot background.** My Chinese name, 米行远 (Mǐ Xíngyuǎn), is drawn in dots as a brush-script scroll in the right margin. Text knocks clean boxes out of the dots, dots near the cursor light up and lean away, ink runs down the name every few seconds, and small "travellers" wander across the grid (行远 means "to travel far"). It only runs on wide screens, draws a single still frame for `prefers-reduced-motion` and pauses when the tab is hidden.
 - **Live Spotify.** A Netlify Function reads what I'm playing (or played last) and my top tracks this month. If it can't be reached, those parts of the page stay hidden instead of breaking.
 - **Badges.** Organizations and projects appear as inline links with their own icon, underlined in that icon's colour.
 - **Link previews.** Hovering a project or organization link with a mouse shows a small screenshot of that site.
@@ -55,6 +55,7 @@ js/lens.js                      Photo viewer on the personal page
 
 netlify/functions/spotify.mjs   Serves /api/spotify from the Spotify Web API
 
+images/name.png                 1-bit mask of 米行远 that js/dots.js draws in dots
 images/peek/                    Site screenshots for the hover previews
 images/photos/                  Photos for the personal page (full size and -xs thumbnails)
 images/panda.png                Favicon and 404 panda
@@ -62,6 +63,7 @@ images/og.png                   Link preview image for social media
 images/screenshot.png           The screenshot in this README
 
 scripts/spotify-auth.mjs        One-time helper that gets the Spotify refresh token
+scripts/render-name.py          Regenerates images/name.png
 fonts/                          Self-hosted WOFF2 fonts
 resume/resume.tex               Resume source (build: tectonic -o . resume/resume.tex)
 resume.pdf                      Linked from the header
@@ -123,6 +125,7 @@ All content lives in the HTML files.
 
 ## Credits
 
+- 米行远 is drawn from [Zhi Mang Xing](https://fonts.google.com/specimen/Zhi+Mang+Xing) by Wei Zhimang, under the SIL Open Font License. Only the rendered mask ships with the site, not the font.
 - Text is set in [Source Serif 4](https://fonts.google.com/specimen/Source+Serif+4) by Adobe, under the SIL Open Font License.
 - Colours follow GitHub's [Primer](https://primer.style) palette.
 - Badge icons belong to their organizations.
