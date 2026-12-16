@@ -1,7 +1,7 @@
 /* Interactive dot field behind the page.
-   - A sparse grid of dots everywhere. With SHOW_NAME on, 米行远 (Mǐ Xíngyuǎn) is
-     also drawn as a brush-script scroll in the right margin, from images/name.png
-     (a 1-bit mask). It's off for now, so the name and its ink pass don't appear.
+   - A sparse grid of dots everywhere, plus 米行远 (Mǐ Xíngyuǎn) as a brush-script
+     scroll in the right margin, drawn from images/name.png (a 1-bit mask).
+     Set SHOW_NAME to false to leave the name out.
    - Dots part around every line of text: they thin out over a few pixels from the
      letters, with a ragged edge, and ease back in as the text moves.
    - Dots near the cursor light up and lean away from it.
@@ -19,7 +19,7 @@
   var FPS = 40;
   var FALL = 7;           // px past a text line over which dots come back
   var EASE_MS = 90;       // how quickly the clearing follows the text
-  var SHOW_NAME = false;  // draw 米行远 in the margin (needs images/name.png)
+  var SHOW_NAME = true;   // draw 米行远 in the margin (needs images/name.png)
 
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var page = document.querySelector('.page');
