@@ -17,13 +17,14 @@ My personal site. I'm Anuj Mishra, a Math/CS + Business student at the Universit
 
 ## Features
 
+- **Interactive dot background.** A sparse grid of dots sits behind the page on wide screens. Text knocks clean boxes out of the dots, dots near the cursor light up and lean away, and small "travellers" wander across the grid. It draws a single still frame for `prefers-reduced-motion` and pauses when the tab is hidden.
 - **Live Spotify.** A Netlify Function reads what I'm playing (or played last) and my top tracks this month. If it can't be reached, those parts of the page stay hidden instead of breaking.
 - **Badges.** Organizations and projects appear as inline links with their own icon, underlined in that icon's colour.
 - **Link previews.** Hovering a project or organization link with a mouse shows a small screenshot of that site.
 - **Photo viewer.** The personal page has a gallery of my photos, each with a note on what's in the shot and where it was taken.
 - **GitHub details.** GitHub's colours, language dots on projects, and a bar showing the languages across my public repos.
 - **Light and dark themes** that follow the system setting, with a toggle that remembers your choice.
-- **No JavaScript needed for content.** Everything is static HTML. Scripts only add the theme toggle, the year tabs, Spotify, link previews, the photo viewer and the ASCII album covers.
+- **No JavaScript needed for content.** Everything is static HTML. Scripts only add the theme toggle, the year tabs, Spotify, link previews, the photo viewer, the ASCII album covers and the dots.
 
 ## Tech stack
 
@@ -48,6 +49,7 @@ css/style.css                   All styles: light and dark colour tokens, layout
 js/theme.js                     Light/dark toggle
 js/years.js                     Year tabs on the personal page
 js/spotify.js                   Fills the Spotify line and top tracks from /api/spotify
+js/dots.js                      The interactive dot background
 js/peek.js                      Screenshot preview when hovering a project link
 js/lens.js                      Photo viewer on the personal page
 
