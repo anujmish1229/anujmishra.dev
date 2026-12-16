@@ -12,8 +12,9 @@ My personal site. I'm Anuj Mishra, a Math/CS + Business student at the Universit
 |---|---|
 | **Home** (`index.html`) | What I'm doing now, projects, past roles, community work and awards, plus what I'm listening to on Spotify |
 | **Personal** (`personal/`) | A 2022 to 2031 timeline, the languages I speak, my top tracks this month, and what I use |
-| **Writing** (`writing/`) | Essays, with an RSS feed |
 | **404** (`404.html`) | A panda that couldn't find the page |
+
+Writing lives on [Substack](https://amishr1229.substack.com/). The **writing** link in the header goes there, and old `/writing/` links redirect to it.
 
 ## Features
 
@@ -39,10 +40,6 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no npm dependencies
 ```
 index.html                      Home page
 personal/index.html             Timeline, languages, music, what I use
-writing/
-  index.html                    List of posts
-  <post>.html                   One file per post
-  feed.xml                      RSS feed
 404.html                        Not-found page (Netlify serves it automatically)
 
 css/style.css                   All styles: light and dark colour tokens, layout, components
@@ -112,7 +109,6 @@ All content lives in the HTML files.
 
 - **Project, role or organization:** copy an existing `<li class="row">` block. Each row has a name, a date and one short line of detail.
 - **Badge:** `<a class="badge" style="--tint:#46b5f4" href="…"><img src="images/badges/x.png" alt="" width="16" height="16">Name</a>`. The icon and `--tint` colour are optional.
-- **Post:** copy a file in `writing/`, then add it to `writing/index.html` and `writing/feed.xml`.
 - **Language bar:** the percentages are static. To recount them from GitHub's byte counts across public repos:
 
   ```sh

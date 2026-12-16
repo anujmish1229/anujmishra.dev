@@ -1,2 +1,6 @@
-# The personal page moved into its own folder, like writing/.
+# The personal page moved into its own folder.
 /personal.html  /personal/  301
+
+# Writing lives on Substack now.
+/writing    https://amishr1229.substack.com/  301
+/writing/*  https://amishr1229.substack.com/  301

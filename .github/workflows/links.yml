@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # LinkedIn and PCPartPicker block bots; spaceappschallenge.org serves an incomplete TLS
+      # LinkedIn, PCPartPicker and Substack block bots; spaceappschallenge.org serves an incomplete TLS
       # chain that browsers repair but lychee rejects. All of these work in a browser.
       # anujmishra.dev itself is skipped because canonical URLs for new pages only exist
       # after deploy (relative links are still checked via --root-dir), and localhost
@@ -28,7 +28,8 @@ jobs:
             --exclude "linkedin\.com"
             --exclude "spaceappschallenge\.org"
             --exclude "pcpartpicker\.com"
+            --exclude "substack\.com"
             --exclude "anujmishra\.dev"
             --exclude "localhost|127\.0\.0\.1"
-            index.html personal/index.html 404.html writing/*.html README.md
+            index.html personal/index.html 404.html README.md
           fail: true
