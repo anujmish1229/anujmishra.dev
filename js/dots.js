@@ -163,7 +163,7 @@
       var rs = range.getClientRects();
       for (var i = 0; i < rs.length; i++) add(rs[i]);
     }
-    [].forEach.call(page.querySelectorAll('.badge, .stack__bar, img, .live, .lang, .years__row, .foot, .lens'), function (el) {
+    [].forEach.call(page.querySelectorAll('.badge, .stack__bar, img, .live, .lang, .foot, .lens'), function (el) {
       // The photo viewer clears exactly its own card: its blurred backdrop is
       // scaled past the edges and off-screen thumbnails sit outside it.
       if (el.tagName === 'IMG' && el.closest('.lens')) return;

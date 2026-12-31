@@ -11,7 +11,7 @@ My personal site. I'm Anuj Mishra, a Math/CS + Business student at the Universit
 | Page | What it shows |
 |---|---|
 | **Home** (`index.html`) | What I'm doing now, projects, past roles, community work and awards, plus what I'm listening to on Spotify |
-| **Personal** (`personal/`) | A 2022 to 2031 timeline, the languages I speak, my top tracks this month, and what I use |
+| **Personal** (`personal/`) | A few moments, my Chinese name, the languages I speak, my top tracks this month, photos, and what I use |
 | **404** (`404.html`) | A panda that couldn't find the page |
 
 Writing lives on [Substack](https://amishr1229.substack.com/). The **writing** link in the header goes there, and old `/writing/` links redirect to it.
@@ -23,9 +23,9 @@ Writing lives on [Substack](https://amishr1229.substack.com/). The **writing** l
 - **Badges.** Organizations and projects appear as inline links with their own icon, underlined in that icon's colour.
 - **Link previews.** Hovering a project or organization link with a mouse shows a small screenshot of that site.
 - **Photo viewer.** The personal page has a gallery of my photos, each with a note on what's in the shot and where it was taken.
-- **GitHub details.** GitHub's colours, language dots on projects, and a bar showing the languages across my public repos.
+- **Language bar.** A GitHub-style bar showing the languages across my public repos.
 - **Light and dark themes** that follow the system setting, with a toggle that remembers your choice.
-- **No JavaScript needed for content.** Everything is static HTML. Scripts only add the theme toggle, the year tabs, Spotify, link previews, the photo viewer, the ASCII album covers and the dots.
+- **No JavaScript needed for content.** Everything is static HTML. Scripts only add the theme toggle, Spotify, link previews, the photo viewer, the ASCII album covers and the dots.
 
 ## Tech stack
 
@@ -39,12 +39,11 @@ Plain HTML, CSS and JavaScript. No framework, no build step, no npm dependencies
 
 ```
 index.html                      Home page
-personal/index.html             Timeline, languages, music, what I use
+personal/index.html             Moments, languages, music, photos, what I use
 404.html                        Not-found page (Netlify serves it automatically)
 
 css/style.css                   All styles: light and dark colour tokens, layout, components
 js/theme.js                     Light/dark toggle
-js/years.js                     Year tabs on the personal page
 js/spotify.js                   Fills the Spotify line and top tracks from /api/spotify
 js/dots.js                      The interactive dot background
 js/peek.js                      Screenshot preview when hovering a project link
@@ -107,7 +106,7 @@ The function asks Spotify for three permissions: `user-read-currently-playing`, 
 
 All content lives in the HTML files.
 
-- **Project, role or organization:** copy an existing `<li class="row">` block. Each row has a name, a date and one short line of detail.
+- **Project, role or organization:** copy an existing `<li>` in a `<ul class="list">`. Each row is a name, a few words (`.what`) and a result or role (`.won`). Details belong in the resume.
 - **Badge:** `<a class="badge" style="--tint:#46b5f4" href="…"><img src="images/badges/x.png" alt="" width="16" height="16">Name</a>`. The icon and `--tint` colour are optional.
 - **Language bar:** the percentages are static. To recount them from GitHub's byte counts across public repos:
 
