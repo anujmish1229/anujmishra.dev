@@ -73,7 +73,10 @@
       c.width = img.width; c.height = img.height;
       var x = c.getContext('2d');
       x.drawImage(img, 0, 0);
-      glyph = { data: x.getImageData(0, 0, img.width, img.height).data, w: img.width, h: img.height };
+      // Browsers refuse this when the page is opened as a file; draw the dots without the name.
+      try {
+        glyph = { data: x.getImageData(0, 0, img.width, img.height).data, w: img.width, h: img.height };
+      } catch (e) {}
       done();
     };
     img.onerror = done;

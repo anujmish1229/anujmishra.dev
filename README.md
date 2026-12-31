@@ -59,6 +59,7 @@ images/og.png                   Link preview image for social media
 images/screenshot.png           The screenshot in this README
 
 scripts/spotify-auth.mjs        One-time helper that gets the Spotify refresh token
+scripts/preview.py              Local preview server
 scripts/render-name.py          Regenerates images/name.png
 fonts/                          Self-hosted WOFF2 fonts
 resume/resume.tex               Resume source (build: tectonic -o . resume/resume.tex)
@@ -70,10 +71,10 @@ resume.pdf                      Linked from the header
 ```sh
 git clone https://github.com/anujmish1229/anujmishra.dev.git
 cd anujmishra.dev
-python3 -m http.server 8000      # or: npx serve
+python3 scripts/preview.py
 ```
 
-Then open http://localhost:8000. Everything works except Spotify, which needs the Netlify Function. To run that too, use the [Netlify CLI](https://docs.netlify.com/cli/get-started/) with the three variables below in a local `.env` file (it's gitignored):
+Then open http://localhost:8000. Spotify data comes from the live site. Don't open `index.html` directly: browsers block the dotted name and Spotify on `file://` pages. To run the Netlify Function itself, use the [Netlify CLI](https://docs.netlify.com/cli/get-started/) with the three variables below in a local `.env` file (it's gitignored):
 
 ```sh
 npx netlify-cli dev
